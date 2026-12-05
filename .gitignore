@@ -1,7 +1,35 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config
 .env
+.env.*
+!.env.example
+
+# Database and instance data (may contain personal records)
 instance/
-uploads/
 *.db
+*.sqlite
+*.sqlite3
+
+# Private uploads (patient images, physio qualification documents)
+private_uploads/assessments/*
+!private_uploads/assessments/.gitkeep
+private_uploads/qualifications/*
+!private_uploads/qualifications/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
