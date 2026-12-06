@@ -41,12 +41,15 @@ def create_app(config_name=None):
     login_manager.init_app(app)
     csrf.init_app(app)
 
-    # Import models so Flask-Migrate can see them (added from Phase 2 onward).
+    # Import models so Flask-Migrate can see them.
     from app import models  # noqa: F401
 
     register_blueprints(app)
     register_error_handlers(app)
     register_security_headers(app)
+
+    from app.cli import register_cli  # NEW
+    register_cli(app)                 # NEW
 
     return app
 
