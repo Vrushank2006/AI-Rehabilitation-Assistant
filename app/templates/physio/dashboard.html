@@ -1,8 +1,30 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% block title %}Physiotherapist dashboard{% endblock %}
-{% block content %}
-<section class="container section">
-  <h1>Welcome, {{ current_user.full_name }}</h1>
-  <p class="muted">Your physiotherapist dashboard. Connected patients and assignments will appear here as they are built.</p>
-</section>
+{% block dash_content %}
+{% set p = current_user.physio_profile %}
+<h1>Welcome, {{ current_user.full_name }}</h1>
+
+<div class="card">
+  <h3>Your professional profile</h3>
+  <dl class="detail-list">
+    <dt>Email</dt><dd>{{ current_user.email }}</dd>
+    <dt>Qualification</dt><dd>{{ p.qualification }}</dd>
+    <dt>Licence number</dt><dd>{{ p.license_number or "Not provided" }}</dd>
+    <dt>Specialisation</dt><dd>{{ p.specialization or "Not provided" }}</dd>
+    <dt>Experience</dt><dd>{% if p.years_experience is not none %}{{ p.years_experience }} years{% else %}Not provided{% endif %}</dd>
+    <dt>Status</dt><dd><span class="badge badge-{{ p.approval_status }}">{{ p.approval_status }}</span></dd>
+    <dt>Document</dt>
+    <dd>{% if p.qualification_document %}
+      <a href="{{ url_for('files.qualification_document', profile_id=p.id) }}" target="_blank" rel="noopener">View uploaded document</a>
+      {% else %}None{% endif %}</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <h3>What's next</h3>
+  <p class="muted">
+    Connected patients, assessment reviews, exercise assignments and feedback will appear here
+    once the connection and assessment features are built.
+  </p>
+</div>
 {% endblock %}

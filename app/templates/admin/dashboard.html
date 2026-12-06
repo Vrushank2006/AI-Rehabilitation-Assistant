@@ -1,13 +1,17 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% block title %}Admin dashboard{% endblock %}
-{% block content %}
-<section class="container section">
-  <h1>Administrator dashboard</h1>
-  <div class="grid grid-3">
-    <div class="card"><h3>{{ stats.patients }}</h3><p class="muted">Patients</p></div>
-    <div class="card"><h3>{{ stats.physios }}</h3><p class="muted">Physiotherapists</p></div>
-    <div class="card"><h3>{{ stats.pending }}</h3><p class="muted">Pending applications</p></div>
-  </div>
-  <p><a class="btn btn-primary" href="{{ url_for('admin.physio_applications') }}">Review physiotherapist applications</a></p>
-</section>
+{% block dash_content %}
+<h1>Administrator dashboard</h1>
+
+<div class="grid grid-4 stat-grid">
+  <div class="card"><p class="stat">{{ stats.patients }}</p><p class="muted">Patients</p></div>
+  <div class="card"><p class="stat">{{ stats.physios }}</p><p class="muted">Physiotherapists</p></div>
+  <div class="card"><p class="stat">{{ stats.pending }}</p><p class="muted">Pending applications</p></div>
+  <div class="card"><p class="stat">{{ stats.deactivated }}</p><p class="muted">Deactivated accounts</p></div>
+</div>
+
+<div class="hero-actions">
+  <a class="btn btn-primary" href="{{ url_for('admin.physio_applications') }}">Review applications</a>
+  <a class="btn btn-secondary" href="{{ url_for('admin.users') }}">Manage users</a>
+</div>
 {% endblock %}

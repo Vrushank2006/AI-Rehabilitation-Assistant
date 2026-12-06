@@ -1,0 +1,70 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Users{% endblock %}
+{% block dash_content %}
+<h1>Users</h1>
+
+<form method="get" class="search-row">
+  <input class="form-control" type="search" name="q" value="{{ q }}" maxlength="100"
+         placeholder="Search by name or email" aria-label="Search users">
+  <select class="form-control" name="role" aria-label="Filter by role">
+    <option value="all" {{ 'selected' if role == 'all' }}>All roles</option>
+    <option value="patient" {{ 'selected' if role == 'patient' }}>Patients</option>
+    <option value="physio" {{ 'selected' if role == 'physio' }}>Physiotherapists</option>
+    <option value="admin" {{ 'selected' if role == 'admin' }}>Administrators</option>
+  </select>
+  <button class="btn btn-primary" type="submit">Filter</button>
+</form>
+
+{% if not pagination.items %}
+  <p class="muted">No users found.</p>
+{% else %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>Account</th><th>Joined</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for u in pagination.items %}
+      <tr>
+        <td>{{ u.full_name }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+          {{ "Physiotherapist" if u.role == "physio" else u.role|capitalize }}
+          {% if u.is_physio and u.physio_profile %}
+            <br><span class="badge badge-{{ u.physio_profile.approval_status }}">{{ u.physio_profile.approval_status }}</span>
+          {% endif %}
+        </td>
+        <td>{% if u.active %}<span class="badge badge-approved">Active</span>{% else %}<span class="badge badge-rejected">Deactivated</span>{% endif %}</td>
+        <td>{{ u.created_at.strftime("%d %b %Y") }}</td>
+        <td>
+          {% if u.is_admin %}
+            <span class="muted small">Protected</span>
+          {% else %}
+          <form method="post"
+                action="{{ url_for('admin.toggle_user_active', user_id=u.id, role=role, q=q, page=pagination.page) }}">
+            {{ form.csrf_token }}
+            <button class="btn btn-secondary btn-small" type="submit">
+              {{ "Deactivate" if u.active else "Reactivate" }}
+            </button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if pagination.pages > 1 %}
+<div class="filter-row">
+  {% if pagination.has_prev %}
+    <a class="btn btn-secondary btn-small" href="{{ url_for('admin.users', role=role, q=q, page=pagination.prev_num) }}">Previous</a>
+  {% endif %}
+  <span class="muted">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+  {% if pagination.has_next %}
+    <a class="btn btn-secondary btn-small" href="{{ url_for('admin.users', role=role, q=q, page=pagination.next_num) }}">Next</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

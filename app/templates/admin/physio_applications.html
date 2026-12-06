@@ -1,60 +1,58 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% block title %}Physiotherapist applications{% endblock %}
-{% block content %}
-<section class="container section">
-  <h1>Physiotherapist applications</h1>
+{% block dash_content %}
+<h1>Physiotherapist applications</h1>
 
-  <div class="filter-row">
-    {% for s in statuses %}
-      <a class="btn btn-small {{ 'btn-primary' if s == status else 'btn-secondary' }}"
-         href="{{ url_for('admin.physio_applications', status=s) }}">{{ s|capitalize }}</a>
-    {% endfor %}
-    <a class="btn btn-small {{ 'btn-primary' if status == 'all' else 'btn-secondary' }}"
-       href="{{ url_for('admin.physio_applications', status='all') }}">All</a>
-  </div>
+<div class="filter-row">
+  {% for s in statuses %}
+    <a class="btn btn-small {{ 'btn-primary' if s == status else 'btn-secondary' }}"
+       href="{{ url_for('admin.physio_applications', status=s) }}">{{ s|capitalize }}</a>
+  {% endfor %}
+  <a class="btn btn-small {{ 'btn-primary' if status == 'all' else 'btn-secondary' }}"
+     href="{{ url_for('admin.physio_applications', status='all') }}">All</a>
+</div>
 
-  {% if not profiles %}
-    <p class="muted">No applications with this status.</p>
-  {% else %}
-  <div class="table-wrap">
-    <table class="table">
-      <thead>
-        <tr><th>Name</th><th>Email</th><th>Qualification</th><th>Licence no.</th><th>Document</th><th>Status</th><th>Actions</th></tr>
-      </thead>
-      <tbody>
-        {% for p in profiles %}
-        <tr>
-          <td>{{ p.user.full_name }}</td>
-          <td>{{ p.user.email }}</td>
-          <td>{{ p.qualification }}</td>
-          <td>{{ p.license_number or "—" }}</td>
-          <td>
-            {% if p.qualification_document %}
-              <a href="{{ url_for('files.qualification_document', profile_id=p.id) }}" target="_blank" rel="noopener">View</a>
-            {% else %}—{% endif %}
-          </td>
-          <td><span class="badge badge-{{ p.approval_status }}">{{ p.approval_status }}</span>
-            {% if p.rejection_reason %}<br><span class="muted small">{{ p.rejection_reason }}</span>{% endif %}</td>
-          <td class="actions">
-            {% if p.approval_status != 'approved' %}
-            <form method="post" action="{{ url_for('admin.approve_physio', profile_id=p.id, status=status) }}">
-              {{ form.csrf_token }}
-              <button class="btn btn-primary btn-small" type="submit">Approve</button>
-            </form>
-            {% endif %}
-            {% if p.approval_status != 'rejected' %}
-            <form method="post" action="{{ url_for('admin.reject_physio', profile_id=p.id, status=status) }}" class="reject-form">
-              {{ form.csrf_token }}
-              <input type="text" name="reason" maxlength="500" placeholder="Reason (optional)" aria-label="Rejection reason">
-              <button class="btn btn-secondary btn-small" type="submit">Reject</button>
-            </form>
-            {% endif %}
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% endif %}
-</section>
+{% if not profiles %}
+  <p class="muted">No applications with this status.</p>
+{% else %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Qualification</th><th>Licence no.</th><th>Document</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for p in profiles %}
+      <tr>
+        <td>{{ p.user.full_name }}</td>
+        <td>{{ p.user.email }}</td>
+        <td>{{ p.qualification }}</td>
+        <td>{{ p.license_number or "—" }}</td>
+        <td>
+          {% if p.qualification_document %}
+            <a href="{{ url_for('files.qualification_document', profile_id=p.id) }}" target="_blank" rel="noopener">View</a>
+          {% else %}—{% endif %}
+        </td>
+        <td><span class="badge badge-{{ p.approval_status }}">{{ p.approval_status }}</span>
+          {% if p.rejection_reason %}<br><span class="muted small">{{ p.rejection_reason }}</span>{% endif %}</td>
+        <td class="actions">
+          {% if p.approval_status != 'approved' %}
+          <form method="post" action="{{ url_for('admin.approve_physio', profile_id=p.id, status=status) }}">
+            {{ form.csrf_token }}
+            <button class="btn btn-primary btn-small" type="submit">Approve</button>
+          </form>
+          {% endif %}
+          {% if p.approval_status != 'rejected' %}
+          <form method="post" action="{{ url_for('admin.reject_physio', profile_id=p.id, status=status) }}" class="reject-form">
+            {{ form.csrf_token }}
+            <input type="text" name="reason" maxlength="500" placeholder="Reason (optional)" aria-label="Rejection reason">
+            <button class="btn btn-secondary btn-small" type="submit">Reject</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
 {% endblock %}

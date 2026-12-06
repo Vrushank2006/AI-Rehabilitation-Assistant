@@ -171,3 +171,38 @@ select.form-control option { background: var(--navy); color: var(--text); }
 .badge-approved { color: var(--success); border-color: var(--success); }
 .badge-pending  { color: var(--warning); border-color: var(--warning); }
 .badge-rejected { color: var(--danger);  border-color: var(--danger); }
+/* ---------- Dashboard layout ---------- */
+.dash-layout {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; align-items: start;
+}
+.sidebar {
+  background: var(--charcoal); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem; position: sticky; top: 80px;
+}
+.sidebar-title { color: var(--accent); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .6rem; }
+.side-nav { display: flex; flex-direction: column; gap: .2rem; }
+.side-link { color: var(--muted); text-decoration: none; padding: .55rem .7rem; border-radius: 8px; font-weight: 500; }
+.side-link:hover { color: var(--text); background: var(--charcoal-light); }
+.side-link.active { color: var(--navy); background: var(--accent); font-weight: 600; }
+.dash-main > * + * { margin-top: 1.25rem; }
+.dash-main h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+@media (max-width: 860px) {
+  .dash-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .side-nav { flex-direction: row; flex-wrap: wrap; }
+}
+
+/* ---------- Detail lists, stats, search ---------- */
+.detail-list { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.25rem; margin: .75rem 0 0; }
+.detail-list dt { color: var(--muted); font-weight: 600; }
+.detail-list dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .detail-list { grid-template-columns: 1fr; gap: 0; } .detail-list dd { margin-bottom: .6rem; } }
+
+.stat-grid { margin-top: 0; }
+.stat { font-size: 2rem; font-weight: 700; color: var(--accent); margin: 0; line-height: 1.2; }
+
+.search-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.search-row input[type="search"] { flex: 1 1 220px; width: auto; }
+.search-row select { width: auto; }

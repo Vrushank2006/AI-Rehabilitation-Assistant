@@ -1,8 +1,25 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% block title %}Patient dashboard{% endblock %}
-{% block content %}
-<section class="container section">
-  <h1>Welcome, {{ current_user.full_name }}</h1>
-  <p class="muted">Your patient dashboard. The exercise library, assessments and assigned exercises will appear here as they are built.</p>
-</section>
+{% block dash_content %}
+{% set p = current_user.patient_profile %}
+<h1>Welcome, {{ current_user.full_name }}</h1>
+
+<div class="card">
+  <h3>Your profile</h3>
+  <dl class="detail-list">
+    <dt>Email</dt><dd>{{ current_user.email }}</dd>
+    <dt>Age</dt><dd>{{ p.age }}</dd>
+    <dt>Gender</dt><dd>{{ p.gender|capitalize if p.gender else "Not provided" }}</dd>
+    <dt>Area of interest</dt><dd>{{ p.category_interest|replace("_", " ")|capitalize if p.category_interest else "Not provided" }}</dd>
+    <dt>About you</dt><dd>{{ p.description or "Not provided" }}</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <h3>What's next</h3>
+  <p class="muted">
+    The exercise library, posture assessment, physiotherapist connections and assigned
+    exercises are being built in the coming phases and will appear in the menu as they become available.
+  </p>
+</div>
 {% endblock %}

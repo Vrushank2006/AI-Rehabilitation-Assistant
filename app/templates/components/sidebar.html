@@ -1,0 +1,24 @@
+{% macro item(endpoint, label) %}
+  <a href="{{ url_for(endpoint) }}"
+     class="side-link{{ ' active' if request.endpoint == endpoint else '' }}"
+     {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+<aside class="sidebar" aria-label="Dashboard menu">
+  <p class="sidebar-title">
+    {% if current_user.is_admin %}Administrator
+    {% elif current_user.is_physio %}Physiotherapist
+    {% else %}Patient{% endif %}
+  </p>
+  <nav class="side-nav">
+    {% if current_user.is_admin %}
+      {{ item('admin.dashboard', 'Dashboard') }}
+      {{ item('admin.users', 'Users') }}
+      {{ item('admin.physio_applications', 'Physio applications') }}
+    {% elif current_user.is_physio %}
+      {{ item('physio.dashboard', 'Dashboard') }}
+    {% else %}
+      {{ item('patient.dashboard', 'Dashboard') }}
+    {% endif %}
+  </nav>
+</aside>
