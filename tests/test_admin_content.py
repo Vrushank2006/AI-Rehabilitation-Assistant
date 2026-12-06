@@ -222,6 +222,7 @@ def test_update_details_without_new_file_keeps_image(client, app):
     assert media.alt_text == "New alt" and media.attribution == "Licensed CC-BY"
 
 
+
 def test_remove_image_marks_view_unavailable(client, app):
     seed(app)
     login_as(client, ROLE_ADMIN)
@@ -232,7 +233,9 @@ def test_remove_image_marks_view_unavailable(client, app):
     assert ExerciseMedia.query.count() == 0
     assert not stored.exists()
     assert client.get("/exercises/bird-dog").data.count(b"Not available") == 4
-    def test_admin_list_pages_render_content(client, app):
+
+
+def test_admin_list_pages_render_content(client, app):
     seed(app)
     login_as(client, ROLE_ADMIN)
     for url, expected in (

@@ -1,3 +1,14 @@
+from app.models.connection import (  # noqa: F401
+    Connection,
+    ConnectionRequest,
+    REQUEST_ACCEPTED,
+    REQUEST_CANCELLED,
+    REQUEST_PENDING,
+    REQUEST_REJECTED,
+    REQUEST_STATUSES,
+    SOURCE_INVITATION,
+    SOURCE_REQUEST,
+)
 from app.models.exercise import (  # noqa: F401
     Category,
     EXERCISE_VIEWS,

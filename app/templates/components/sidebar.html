@@ -20,10 +20,14 @@
       {{ item('admin.exercises', 'Manage exercises') }}
     {% elif current_user.is_physio %}
       {{ item('physio.dashboard', 'Dashboard') }}
+      {{ item('physio.requests', 'Connection requests') }}
+      {{ item('physio.patients', 'My patients') }}
       {{ item('exercises.library', 'Exercise library') }}
     {% else %}
       {{ item('patient.dashboard', 'Dashboard') }}
       {{ item('exercises.library', 'Exercise library') }}
+      {{ item('patient.find_physios', 'Find a physiotherapist') }}
+      {{ item('patient.my_physio', 'My physiotherapist') }}
     {% endif %}
   </nav>
 </aside>

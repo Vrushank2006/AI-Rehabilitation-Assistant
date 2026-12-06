@@ -20,11 +20,16 @@
   </dl>
 </div>
 
-<div class="card">
-  <h3>What's next</h3>
-  <p class="muted">
-    Connected patients, assessment reviews, exercise assignments and feedback will appear here
-    once the connection and assessment features are built.
-  </p>
+<div class="grid grid-2 stat-grid">
+  <div class="card">
+    <p class="stat">{{ pending_count }}</p>
+    <p class="muted">Pending connection requests</p>
+    <a class="btn btn-secondary btn-small" href="{{ url_for('physio.requests') }}">Review requests</a>
+  </div>
+  <div class="card">
+    <p class="stat">{{ patient_count }}</p>
+    <p class="muted">Connected patients</p>
+    <a class="btn btn-secondary btn-small" href="{{ url_for('physio.patients') }}">View patients</a>
+  </div>
 </div>
 {% endblock %}

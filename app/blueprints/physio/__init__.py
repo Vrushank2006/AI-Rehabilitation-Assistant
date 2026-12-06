@@ -1,11 +1,5 @@
-from flask import Blueprint, render_template
-
-from app.services.permissions import approved_physio_required
+from flask import Blueprint
 
 bp = Blueprint("physio", __name__)
 
-
-@bp.route("/dashboard")
-@approved_physio_required
-def dashboard():
-    return render_template("physio/dashboard.html")
+from app.blueprints.physio import routes  # noqa: E402,F401

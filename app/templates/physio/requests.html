@@ -1,0 +1,37 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Connection requests{% endblock %}
+{% block dash_content %}
+<h1>Connection requests</h1>
+
+{% if not requests %}
+  <p class="muted">No pending requests.</p>
+{% else %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Patient</th><th>Age</th><th>Area of interest</th><th>About</th><th>Sent</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for r in requests %}
+      {% set p = r.patient.patient_profile %}
+      <tr>
+        <td>{{ r.patient.full_name }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.category_interest|replace("_", " ")|capitalize if p.category_interest else "—" }}</td>
+        <td>{{ p.description or "—" }}</td>
+        <td>{{ r.created_at.strftime("%d %b %Y") }}</td>
+        <td class="row-actions">
+          <form method="post" action="{{ url_for('physio.accept_request', request_id=r.id) }}">
+            {{ form.csrf_token }}
+            <button class="btn btn-primary btn-small" type="submit">Accept</button>
+          </form>
+          <form method="post" action="{{ url_for('physio.reject_request', request_id=r.id) }}">
+            {{ form.csrf_token }}
+            <button class="btn btn-danger btn-small" type="submit">Decline</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

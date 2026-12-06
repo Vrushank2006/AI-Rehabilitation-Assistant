@@ -16,10 +16,17 @@
 </div>
 
 <div class="card">
-  <h3>What's next</h3>
-  <p class="muted">
-    The exercise library, posture assessment, physiotherapist connections and assigned
-    exercises are being built in the coming phases and will appear in the menu as they become available.
-  </p>
+  <h3>Your physiotherapist</h3>
+  {% if connection %}
+    <p>You are connected to <strong>{{ connection.physio.full_name }}</strong>.</p>
+  {% elif pending %}
+    <p>Your request to <strong>{{ pending.physio.full_name }}</strong> is waiting for a reply.</p>
+  {% else %}
+    <p class="muted">You are not connected to a physiotherapist. You can still use the exercise library.</p>
+    <a class="btn btn-secondary btn-small" href="{{ url_for('patient.find_physios') }}">Find a physiotherapist</a>
+  {% endif %}
+  {% if connection or pending %}
+    <a class="btn btn-secondary btn-small" href="{{ url_for('patient.my_physio') }}">View details</a>
+  {% endif %}
 </div>
 {% endblock %}

@@ -1,0 +1,48 @@
+{% extends "dashboard_base.html" %}
+{% block title %}My physiotherapist{% endblock %}
+{% block dash_content %}
+<h1>My physiotherapist</h1>
+
+{% if connection %}
+  <div class="card">
+    <h3>{{ connection.physio.full_name }}</h3>
+    <p class="muted">{{ connection.physio.physio_profile.qualification }}</p>
+    <p class="muted small">Connected since {{ connection.created_at.strftime("%d %b %Y") }}</p>
+  </div>
+{% elif pending %}
+  <div class="card">
+    <h3>Request pending</h3>
+    <p>Your request to <strong>{{ pending.physio.full_name }}</strong> was sent on
+      {{ pending.created_at.strftime("%d %b %Y") }} and is waiting for a reply.</p>
+    <form method="post" action="{{ url_for('patient.cancel_request', request_id=pending.id) }}">
+      {{ form.csrf_token }}
+      <button class="btn btn-danger btn-small" type="submit">Cancel request</button>
+    </form>
+  </div>
+{% else %}
+  <div class="card">
+    <p class="muted">You are not connected to a physiotherapist. The exercise library and posture assessment are available without one.</p>
+    <a class="btn btn-primary" href="{{ url_for('patient.find_physios') }}">Find a physiotherapist</a>
+  </div>
+{% endif %}
+
+{% if history %}
+<div class="card">
+  <h3>Recent requests</h3>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Physiotherapist</th><th>Sent</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for r in history %}
+        <tr>
+          <td>{{ r.physio.full_name }}</td>
+          <td>{{ r.created_at.strftime("%d %b %Y") }}</td>
+          <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

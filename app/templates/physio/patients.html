@@ -1,0 +1,24 @@
+{% extends "dashboard_base.html" %}
+{% block title %}My patients{% endblock %}
+{% block dash_content %}
+<h1>My patients</h1>
+
+{% if not connections %}
+  <p class="muted">You have no connected patients yet. Patients can send you a request from the physiotherapist search.</p>
+{% else %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Patient</th><th>Age</th><th>Connected since</th></tr></thead>
+    <tbody>
+      {% for c in connections %}
+      <tr>
+        <td>{{ c.patient.full_name }}</td>
+        <td>{{ c.patient.patient_profile.age }}</td>
+        <td>{{ c.created_at.strftime("%d %b %Y") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

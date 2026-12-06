@@ -1,0 +1,39 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ physio.full_name }}{% endblock %}
+{% block dash_content %}
+<p><a href="{{ url_for('patient.find_physios') }}">&larr; Back to search</a></p>
+<h1>{{ physio.full_name }}</h1>
+
+<div class="card">
+  <dl class="detail-list">
+    <dt>Qualification</dt><dd>{{ profile.qualification }}</dd>
+    <dt>Specialisation</dt><dd>{{ profile.specialization or "Not provided" }}</dd>
+    <dt>Experience</dt><dd>{% if profile.years_experience is not none %}{{ profile.years_experience }} years{% else %}Not provided{% endif %}</dd>
+    <dt>About</dt><dd>{{ profile.bio or "Not provided" }}</dd>
+  </dl>
+  <p class="muted small">Qualifications have been reviewed by a RehabAI administrator.</p>
+</div>
+
+<div class="card">
+  {% if connection and connection.physio_id == physio.id %}
+    <p><span class="badge badge-approved">Your physiotherapist</span></p>
+  {% elif connection %}
+    <p class="muted">You are already connected to another physiotherapist.</p>
+  {% elif pending and pending.physio_id == physio.id %}
+    <p><span class="badge badge-pending">Request pending</span></p>
+    <form method="post" action="{{ url_for('patient.cancel_request', request_id=pending.id) }}">
+      {{ form.csrf_token }}
+      <button class="btn btn-danger btn-small" type="submit">Cancel request</button>
+    </form>
+  {% elif pending %}
+    <p class="muted">You have a pending request to another physiotherapist. Cancel it under
+      <a href="{{ url_for('patient.my_physio') }}">My physiotherapist</a> to request someone else.</p>
+  {% else %}
+    <form method="post" action="{{ url_for('patient.request_connection', physio_id=physio.id) }}">
+      {{ form.csrf_token }}
+      <button class="btn btn-primary" type="submit">Send connection request</button>
+    </form>
+    <p class="muted small">Your physiotherapist will be able to see your assessment reports and assign exercises once they accept.</p>
+  {% endif %}
+</div>
+{% endblock %}
