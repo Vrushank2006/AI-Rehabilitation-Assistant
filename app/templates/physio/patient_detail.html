@@ -6,6 +6,30 @@
 <h1>{{ patient.full_name }}</h1>
 <p class="muted">Age {{ patient.patient_profile.age }}
   {% if patient.patient_profile.description %}&middot; {{ patient.patient_profile.description }}{% endif %}</p>
+<div class="card">
+  <h3>Assessment reports</h3>
+  {% if not assessments %}
+    <p class="muted">This patient has not completed any assessments yet.</p>
+  {% else %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Exercise</th><th>Date</th><th>Score</th><th>Feedback</th><th>Report</th></tr></thead>
+      <tbody>
+        {% for a in assessments %}
+        <tr>
+          <td>{{ a.exercise.name }}</td>
+          <td>{{ a.created_at.strftime("%d %b %Y, %H:%M") }}</td>
+          <td>{% if a.score is not none %}{{ a.score }}/100{% else %}&mdash;{% endif %}
+            {% if a.status == 'partial' %}<span class="badge badge-pending">partial</span>{% endif %}</td>
+          <td>{{ a.feedback_items|length }}</td>
+          <td><a href="{{ url_for('assessment.view_report', assessment_id=a.id) }}">Review &amp; give feedback</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
 
 <div class="card">
   <h3>Assign an exercise</h3>

@@ -8,7 +8,7 @@ from app.models import REQUEST_PENDING, Connection, ConnectionRequest
 from app.services import connections
 from app.services.permissions import approved_physio_required
 from app.blueprints.physio.forms import AssignmentForm
-from app.models import ASSIGNMENT_ACTIVE, ASSIGNMENT_WITHDRAWN, Exercise, ExerciseAssignment, User
+from app.models import ASSIGNMENT_ACTIVE, ASSIGNMENT_WITHDRAWN, Exercise, ExerciseAssignment,Assessment, User
 from app.services.permissions import physio_can_access_patient
 
 @bp.route("/dashboard")
@@ -94,9 +94,10 @@ def patient_detail(patient_id):
     assignments = (ExerciseAssignment.query
                    .filter_by(patient_id=patient.id, physio_id=current_user.id)
                    .order_by(ExerciseAssignment.created_at.desc()).all())
+    assessments = (Assessment.query.filter_by(patient_id=patient.id)
+                   .order_by(Assessment.created_at.desc(), Assessment.id.desc()).all())
     return render_template("physio/patient_detail.html", patient=patient, form=form,
-                           assignments=assignments, csrf=CsrfForm())
-
+                           assignments=assignments, assessments=assessments, csrf=CsrfForm())
 
 @bp.route("/assignments/<int:assignment_id>/withdraw", methods=["POST"])
 @approved_physio_required

@@ -8,11 +8,13 @@ from flask_login import current_user, login_required
 
 from app.blueprints.assessment import bp
 from app.extensions import db
-from app.forms import CsrfForm
+from app.forms import CsrfForm, FeedbackForm
 from app.models import (
-    EXERCISE_VIEWS, ROLE_PATIENT, VIEW_KEYS, Assessment, AssessmentImage, Exercise,
+    EXERCISE_VIEWS, ROLE_PATIENT, VIEW_KEYS, Assessment, AssessmentImage, Exercise, Feedback,
 )
-from app.services.permissions import can_view_assessment, role_required
+from app.services.permissions import (
+    approved_physio_required, can_view_assessment, role_required,
+)
 from app.services.pose.detector import PoseEngineError
 from app.services.pose.report import build_assessment
 from app.services.pose.rules import get_rule_set, supported_views
@@ -134,7 +136,8 @@ def view_report(assessment_id):
     assessment = _get_viewable(assessment_id)
     return render_template(
         "assessment/report.html", assessment=assessment, report=assessment.report,
-        view_labels=dict(EXERCISE_VIEWS), references=assessment.exercise.media_by_view)
+        view_labels=dict(EXERCISE_VIEWS), references=assessment.exercise.media_by_view,
+        feedback_form=FeedbackForm())
 
 
 @bp.route("/<int:assessment_id>/image/<int:image_id>")
@@ -168,3 +171,18 @@ def delete(assessment_id):
         delete_private_file(directory, name)
     flash("Assessment deleted.", "success")
     return redirect(url_for("assessment.history"))
+@bp.route("/<int:assessment_id>/feedback", methods=["POST"])
+@approved_physio_required
+def add_feedback(assessment_id):
+    # 404 unless this physiotherapist is connected to the report's patient.
+    assessment = _get_viewable(assessment_id)
+    form = FeedbackForm()
+    if form.validate_on_submit():
+        db.session.add(Feedback(
+            assessment_id=assessment.id, physio_id=current_user.id,
+            text=form.text.data.strip()))
+        db.session.commit()
+        flash("Feedback sent to the patient.", "success")
+    else:
+        flash("Feedback cannot be empty or longer than 2000 characters.", "danger")
+    return redirect(url_for("assessment.view_report", assessment_id=assessment.id))

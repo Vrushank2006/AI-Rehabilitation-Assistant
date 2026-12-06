@@ -29,4 +29,18 @@
     <a class="btn btn-secondary btn-small" href="{{ url_for('patient.my_physio') }}">View details</a>
   {% endif %}
 </div>
+<div class="card">
+  <h3>Recent physiotherapist feedback</h3>
+  {% if not recent_feedback %}
+    <p class="muted">No feedback yet.</p>
+  {% endif %}
+  {% for f in recent_feedback %}
+    <div class="assignment-row">
+      <p>{{ f.text }}</p>
+      <p class="muted small">{{ f.physio.full_name }} on {{ f.assessment.exercise.name }},
+        {{ f.created_at.strftime("%d %b %Y") }}
+        &middot; <a href="{{ url_for('assessment.view_report', assessment_id=f.assessment_id) }}">View report</a></p>
+    </div>
+  {% endfor %}
+</div>
 {% endblock %}

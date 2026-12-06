@@ -1,8 +1,8 @@
 {% extends "dashboard_base.html" %}
 {% block title %}Assessment report{% endblock %}
 {% block dash_content %}
-{% if current_user.is_patient %}<p><a href="{{ url_for('assessment.history') }}">&larr; Assessment history</a></p>{% endif %}
-<h1>Assessment report: {{ assessment.exercise.name }}</h1>
+{% if current_user.is_patient %}<p><a href="{{ url_for('assessment.history') }}">&larr; Assessment history</a></p>
+{% else %}<p><a href="{{ url_for('physio.patient_detail', patient_id=assessment.patient_id) }}">&larr; Back to patient</a></p>{% endif %}<h1>Assessment report: {{ assessment.exercise.name }}</h1>
 <p class="muted">{{ assessment.created_at.strftime("%d %b %Y, %H:%M") }}
   {% if not current_user.is_patient %}&middot; Patient: {{ assessment.patient.full_name }}{% endif %}</p>
 
@@ -76,6 +76,30 @@
 <div class="card">
   <h3>6. Improvement suggestions</h3>
   <ul>{% for s in report.suggestions %}<li>{{ s }}</li>{% endfor %}</ul>
+</div>
+
+<div class="card">
+  <h3>Physiotherapist feedback</h3>
+  {% if not assessment.feedback_items %}
+    <p class="muted">No feedback yet.</p>
+  {% endif %}
+  {% for f in assessment.feedback_items %}
+    <div class="assignment-row">
+      <p>{{ f.text }}</p>
+      <p class="muted small">{{ f.physio.full_name }}, {{ f.created_at.strftime("%d %b %Y, %H:%M") }}</p>
+    </div>
+  {% endfor %}
+
+  {% if current_user.is_physio %}
+  <form method="post" action="{{ url_for('assessment.add_feedback', assessment_id=assessment.id) }}">
+    {{ feedback_form.hidden_tag() }}
+    <div class="form-group">
+      <label for="feedback-text">Add feedback for the patient</label>
+      <textarea class="form-control" id="feedback-text" name="text" rows="4" maxlength="2000" required></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Send feedback</button>
+  </form>
+  {% endif %}
 </div>
 
 <div class="card card-caution">

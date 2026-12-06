@@ -1,4 +1,5 @@
 from app.models.assessment import Assessment, AssessmentImage  # noqa: F401
+from app.models.feedback import Feedback  # noqa: F401
 from app.models.assignment import (  # noqa: F401
     ASSIGNMENT_ACTIVE, ASSIGNMENT_WITHDRAWN, CompletionLog, ExerciseAssignment,
 )

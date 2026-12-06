@@ -3,7 +3,7 @@ from flask_login import current_user
 
 from app.blueprints.patient import bp
 from app.forms import CsrfForm
-from app.models import ASSIGNMENT_ACTIVE, ROLE_PATIENT, CompletionLog, ConnectionRequest, ExerciseAssignment
+from app.models import ASSIGNMENT_ACTIVE, ROLE_PATIENT, CompletionLog, ConnectionRequest, ExerciseAssignment, Assessment, Feedback
 from app.services import connections
 from app.services.permissions import role_required
 
@@ -11,10 +11,15 @@ from app.services.permissions import role_required
 @bp.route("/dashboard")
 @role_required(ROLE_PATIENT)
 def dashboard():
+    recent_feedback = (
+        Feedback.query.join(Assessment, Feedback.assessment_id == Assessment.id)
+        .filter(Assessment.patient_id == current_user.id)
+        .order_by(Feedback.created_at.desc()).limit(3).all())
     return render_template(
         "patient/dashboard.html",
         connection=connections.get_connection(current_user.id),
         pending=connections.get_pending_request(current_user.id),
+        recent_feedback=recent_feedback,
     )
 
 
