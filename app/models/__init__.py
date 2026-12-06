@@ -1,3 +1,10 @@
+from app.models.exercise import (  # noqa: F401
+    Category,
+    EXERCISE_VIEWS,
+    Exercise,
+    ExerciseMedia,
+    VIEW_KEYS,
+)
 from app.models.user import (  # noqa: F401
     APPROVAL_STATUSES,
     PatientProfile,

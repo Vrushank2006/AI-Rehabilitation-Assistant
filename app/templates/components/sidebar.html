@@ -15,10 +15,13 @@
       {{ item('admin.dashboard', 'Dashboard') }}
       {{ item('admin.users', 'Users') }}
       {{ item('admin.physio_applications', 'Physio applications') }}
+      {{ item('exercises.library', 'Exercise library') }}
     {% elif current_user.is_physio %}
       {{ item('physio.dashboard', 'Dashboard') }}
+      {{ item('exercises.library', 'Exercise library') }}
     {% else %}
       {{ item('patient.dashboard', 'Dashboard') }}
+      {{ item('exercises.library', 'Exercise library') }}
     {% endif %}
   </nav>
 </aside>

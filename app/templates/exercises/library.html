@@ -1,0 +1,30 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Exercise library{% endblock %}
+{% block dash_content %}
+<h1>Exercise library</h1>
+<p class="muted">Educational exercise guidance. Follow any limits set by your physiotherapist or doctor.</p>
+
+<div class="filter-row">
+  <a class="btn btn-small {{ 'btn-primary' if not selected else 'btn-secondary' }}"
+     href="{{ url_for('exercises.library') }}">All</a>
+  {% for c in categories %}
+    <a class="btn btn-small {{ 'btn-primary' if c.slug == selected else 'btn-secondary' }}"
+       href="{{ url_for('exercises.library', category=c.slug) }}">{{ c.name }}</a>
+  {% endfor %}
+</div>
+
+{% if not exercises %}
+  <p class="muted">No exercises available yet.</p>
+{% else %}
+<div class="grid grid-2 exercise-grid">
+  {% for e in exercises %}
+  <article class="card">
+    <span class="badge">{{ e.category.name }}</span>
+    <h3>{{ e.name }}</h3>
+    <p class="muted">{{ e.description }}</p>
+    <a class="btn btn-secondary btn-small" href="{{ url_for('exercises.detail', slug=e.slug) }}">View exercise</a>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

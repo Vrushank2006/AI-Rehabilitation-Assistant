@@ -57,6 +57,7 @@ def create_app(config_name=None):
 def register_blueprints(app):
     from app.blueprints.admin import bp as admin_bp
     from app.blueprints.auth import bp as auth_bp
+    from app.blueprints.exercises import bp as exercises_bp
     from app.blueprints.files import bp as files_bp
     from app.blueprints.main import bp as main_bp
     from app.blueprints.patient import bp as patient_bp
@@ -67,9 +68,9 @@ def register_blueprints(app):
     app.register_blueprint(patient_bp, url_prefix="/patient")
     app.register_blueprint(physio_bp, url_prefix="/physio")
     app.register_blueprint(admin_bp, url_prefix="/admin")
+    app.register_blueprint(exercises_bp, url_prefix="/exercises")
     app.register_blueprint(files_bp, url_prefix="/files")
-    # exercises and assessment blueprints are registered in later phases.
-
+    # The assessment blueprint is registered in a later phase.
 def register_error_handlers(app):
     errors = {
         403: ("Access denied", "You do not have permission to view this page."),

@@ -1,0 +1,73 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ exercise.name }}{% endblock %}
+{% block dash_content %}
+<p><a href="{{ url_for('exercises.library', category=exercise.category.slug) }}">&larr; Back to {{ exercise.category.name }}</a></p>
+<span class="badge">{{ exercise.category.name }}</span>
+<h1>{{ exercise.name }}</h1>
+<p class="muted">{{ exercise.description }}</p>
+
+<div class="card">
+  <h3>Demonstration views</h3>
+  <div class="view-grid">
+    {% for key, label in views %}
+      {% set m = media.get(key) %}
+      <figure class="view-tile">
+        {% if m %}
+          <button type="button" class="view-button"
+                  data-full="{{ url_for('static', filename='media/exercises/' ~ m.filename) }}"
+                  data-alt="{{ m.alt_text or (exercise.name ~ ' - ' ~ label) }}"
+                  data-caption="{{ exercise.name }} - {{ label }}{% if m.attribution %} ({{ m.attribution }}){% endif %}"
+                  aria-label="Enlarge {{ label|lower }}">
+            <img src="{{ url_for('static', filename='media/exercises/' ~ m.filename) }}"
+                 alt="{{ m.alt_text or (exercise.name ~ ' - ' ~ label) }}" loading="lazy">
+          </button>
+        {% else %}
+          <div class="view-missing"><span>Not available</span></div>
+        {% endif %}
+        <figcaption>{{ label }}
+          {% if m and m.attribution %}<span class="muted small">{{ m.attribution }}</span>{% endif %}
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <p class="muted small">Views without an image have not been added yet. Click an image to enlarge it.</p>
+</div>
+
+<div class="card">
+  <h3>Starting position</h3>
+  <p>{{ exercise.starting_position }}</p>
+</div>
+
+<div class="card">
+  <h3>Step-by-step instructions</h3>
+  <ol class="steps-list">
+    {% for step in exercise.instruction_steps %}<li>{{ step }}</li>{% endfor %}
+  </ol>
+</div>
+
+<div class="card">
+  <h3>Correct posture</h3>
+  <ul>{% for point in exercise.posture_points %}<li>{{ point }}</li>{% endfor %}</ul>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Common mistakes</h3>
+    <ul>{% for m in exercise.mistake_list %}<li>{{ m }}</li>{% endfor %}</ul>
+  </div>
+  <div class="card card-caution">
+    <h3>Precautions</h3>
+    <ul>{% for p in exercise.precaution_list %}<li>{{ p }}</li>{% endfor %}</ul>
+  </div>
+</div>
+
+<dialog id="image-dialog" class="image-dialog" aria-label="Enlarged demonstration image">
+  <img src="" alt="">
+  <p class="dialog-caption muted"></p>
+  <button type="button" class="btn btn-secondary dialog-close">Close</button>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/exercise_viewer.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,213 @@
+{
+  "categories": [
+    {
+      "name": "Knee Rehabilitation",
+      "slug": "knee",
+      "description": "Exercises focused on knee movement, stability and strengthening."
+    },
+    {
+      "name": "Shoulder Rehabilitation",
+      "slug": "shoulder",
+      "description": "Exercises for shoulder mobility and controlled strengthening."
+    },
+    {
+      "name": "Back and Spine Rehabilitation",
+      "slug": "back-spine",
+      "description": "Exercises supporting back posture and core stability."
+    }
+  ],
+  "exercises": [
+    {
+      "category": "knee",
+      "name": "Seated Knee Extension",
+      "slug": "seated-knee-extension",
+      "rule_key": "knee_seated_extension",
+      "description": "A gentle strengthening exercise for the muscles at the front of the thigh, performed while seated.",
+      "starting_position": "Sit upright on a sturdy chair with your back supported, hips and knees bent to about 90 degrees and both feet flat on the floor.",
+      "instructions": [
+        "Sit tall with your back against the chair and your hands resting on your lap or the seat.",
+        "Slowly straighten one knee until your leg is almost level with the floor.",
+        "Hold the straightened position for about two seconds without locking the knee.",
+        "Slowly lower the foot back to the floor.",
+        "Repeat for the prescribed repetitions, then switch legs."
+      ],
+      "correct_posture": [
+        "Upright trunk with the back supported",
+        "Thigh stays resting on the seat",
+        "Knee straightens smoothly in a controlled movement",
+        "Toes point upward or slightly toward you"
+      ],
+      "common_mistakes": [
+        "Leaning back to help lift the leg",
+        "Lifting the thigh off the seat",
+        "Snapping the knee into a locked position",
+        "Moving too quickly instead of slowly and with control"
+      ],
+      "precautions": [
+        "Stop if you feel sharp pain, and ask your physiotherapist before continuing.",
+        "Do not force the knee beyond a comfortable range.",
+        "If you have had knee surgery, follow the movement limits set by your surgeon or physiotherapist."
+      ]
+    },
+    {
+      "category": "knee",
+      "name": "Partial Squat",
+      "slug": "partial-squat",
+      "rule_key": "knee_partial_squat",
+      "description": "A small-range squat that strengthens the thighs and hips while practising knee alignment.",
+      "starting_position": "Stand with your feet about shoulder-width apart, toes pointing slightly outward, with a stable chair or counter within reach for support.",
+      "instructions": [
+        "Stand tall with your weight evenly through both feet.",
+        "Push your hips back and bend your knees to a shallow squat, roughly a quarter of the way down.",
+        "Keep your chest lifted and your knees in line with your toes.",
+        "Pause briefly, then press through your heels to stand back up.",
+        "Repeat for the prescribed repetitions."
+      ],
+      "correct_posture": [
+        "Knees track in line with the second toe",
+        "Heels stay flat on the floor",
+        "Back stays straight, with a slight forward lean from the hips",
+        "Weight is shared evenly between both legs"
+      ],
+      "common_mistakes": [
+        "Knees collapsing inward",
+        "Knees travelling far forward past the toes",
+        "Heels lifting off the floor",
+        "Rounding the back or dropping the chest"
+      ],
+      "precautions": [
+        "Use a stable support if your balance is limited.",
+        "Keep the squat shallow unless your physiotherapist advises otherwise.",
+        "Stop if you feel sharp pain or the knee gives way."
+      ]
+    },
+    {
+      "category": "shoulder",
+      "name": "Shoulder Flexion (Forward Arm Raise)",
+      "slug": "shoulder-flexion",
+      "rule_key": "shoulder_flexion",
+      "description": "Raising the arm forward to improve shoulder mobility and control.",
+      "starting_position": "Stand or sit upright with your arms relaxed at your sides and your thumbs pointing forward.",
+      "instructions": [
+        "Keep your shoulders relaxed and your trunk still.",
+        "Slowly raise one arm straight forward, thumb pointing up.",
+        "Lift only as high as is comfortable, up to about shoulder height or as advised.",
+        "Pause briefly, then lower the arm slowly.",
+        "Repeat for the prescribed repetitions, then switch arms."
+      ],
+      "correct_posture": [
+        "Shoulders level and relaxed, not shrugged",
+        "Trunk upright without leaning back",
+        "Elbow straight or only slightly bent",
+        "Arm moves in a straight line forward"
+      ],
+      "common_mistakes": [
+        "Shrugging the shoulder toward the ear",
+        "Arching the lower back or leaning backward",
+        "Swinging the arm using momentum",
+        "Lifting higher than the range your physiotherapist allows"
+      ],
+      "precautions": [
+        "Stop if you feel sharp or pinching pain in the shoulder.",
+        "Do not lift into a painful range.",
+        "After a shoulder injury or surgery, follow your physiotherapist's range limits."
+      ]
+    },
+    {
+      "category": "shoulder",
+      "name": "Shoulder Abduction (Side Arm Raise)",
+      "slug": "shoulder-abduction",
+      "rule_key": "shoulder_abduction",
+      "description": "Raising the arm out to the side to build shoulder strength and range of movement.",
+      "starting_position": "Stand or sit upright with your arms relaxed at your sides and your palms facing your thighs.",
+      "instructions": [
+        "Keep your shoulders relaxed and your trunk upright.",
+        "Slowly raise one arm out to the side, with your thumb pointing up.",
+        "Lift only as high as is comfortable, up to about shoulder height or as advised.",
+        "Pause briefly, then lower the arm slowly.",
+        "Repeat for the prescribed repetitions, then switch arms."
+      ],
+      "correct_posture": [
+        "Shoulders level and not shrugged",
+        "Trunk stays upright without bending sideways",
+        "Arm moves out to the side in line with the body",
+        "Elbow straight or only slightly bent"
+      ],
+      "common_mistakes": [
+        "Shrugging the shoulder upward",
+        "Leaning the trunk to the opposite side",
+        "Raising the arm above the comfortable range",
+        "Swinging or jerking the arm"
+      ],
+      "precautions": [
+        "Stop if you feel sharp or pinching pain.",
+        "Avoid lifting into a painful arc.",
+        "Follow the range limits set by your physiotherapist after injury or surgery."
+      ]
+    },
+    {
+      "category": "back-spine",
+      "name": "Glute Bridge",
+      "slug": "glute-bridge",
+      "rule_key": "back_glute_bridge",
+      "description": "A floor exercise that strengthens the hips and the muscles supporting the lower back.",
+      "starting_position": "Lie on your back with your knees bent, feet flat on the floor about hip-width apart, and your arms resting at your sides.",
+      "instructions": [
+        "Tighten your abdominal muscles gently and press your feet into the floor.",
+        "Lift your hips until your shoulders, hips and knees form a straight line.",
+        "Hold the top position for two to three seconds while breathing normally.",
+        "Lower your hips slowly back to the floor.",
+        "Repeat for the prescribed repetitions."
+      ],
+      "correct_posture": [
+        "Shoulders, hips and knees in a straight line at the top",
+        "Lower back neutral, not over-arched",
+        "Knees stay in line with the hips and feet",
+        "Neck relaxed with the head resting on the floor"
+      ],
+      "common_mistakes": [
+        "Lifting so high that the lower back over-arches",
+        "Letting the knees fall inward or outward",
+        "Pushing through the toes instead of the whole foot",
+        "Holding the breath or straining the neck"
+      ],
+      "precautions": [
+        "Stop if you feel pain in the lower back.",
+        "Lift only as high as you can control.",
+        "Speak with your physiotherapist before starting if you have had recent spinal surgery."
+      ]
+    },
+    {
+      "category": "back-spine",
+      "name": "Bird Dog",
+      "slug": "bird-dog",
+      "rule_key": "back_bird_dog",
+      "description": "A balance and core-stability exercise performed on hands and knees.",
+      "starting_position": "Start on your hands and knees with your hands under your shoulders, your knees under your hips and your back flat.",
+      "instructions": [
+        "Tighten your abdominal muscles to keep your back level.",
+        "Slowly extend one arm forward and the opposite leg backward.",
+        "Keep your hips and shoulders square to the floor.",
+        "Hold for two to three seconds, then return to the start slowly.",
+        "Repeat on the other side, alternating for the prescribed repetitions."
+      ],
+      "correct_posture": [
+        "Back flat, neither sagging nor arching",
+        "Hips and shoulders level and facing the floor",
+        "Extended arm and leg in line with the trunk",
+        "Neck neutral, with the gaze toward the floor"
+      ],
+      "common_mistakes": [
+        "Rotating the hips or trunk when the leg lifts",
+        "Arching the lower back or letting it sag",
+        "Lifting the leg higher than the trunk line",
+        "Rushing the movement or holding the breath"
+      ],
+      "precautions": [
+        "Place padding under your knees and wrists if they feel uncomfortable.",
+        "Stop if you feel back, wrist or knee pain.",
+        "Reduce the movement to just the arm or just the leg if balance is difficult."
+      ]
+    }
+  ]
+}
