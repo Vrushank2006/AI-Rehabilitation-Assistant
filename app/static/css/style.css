@@ -258,3 +258,12 @@ select.form-control option { background: var(--navy); color: var(--text); }
 /* ---------- Connection request status badges ---------- */
 .badge-accepted  { color: var(--success); border-color: var(--success); }
 .badge-cancelled { color: var(--muted);   border-color: var(--border); }
+/* ---------- Assessment ---------- */
+[hidden] { display: none !important; }
+.upload-slot { background: var(--navy-light); }
+.upload-preview { display: block; max-width: 240px; max-height: 240px; border-radius: 8px; margin: .5rem 0; }
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+@media (max-width: 720px) { .compare-row { grid-template-columns: 1fr; } }
+.compare-row figure { margin: 0; }
+.compare-img { width: 100%; max-height: 320px; object-fit: contain; border: 1px solid var(--border); border-radius: var(--radius); background: var(--navy); }
+.compare-row figcaption { margin-top: .3rem; font-size: .9rem; color: var(--muted); }

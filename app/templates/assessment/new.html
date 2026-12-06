@@ -1,0 +1,75 @@
+{% extends "dashboard_base.html" %}
+{% block title %}New assessment{% endblock %}
+{% block dash_content %}
+<h1>New posture assessment</h1>
+<p class="muted">Upload existing photos of yourself in the exercise position. The system estimates
+  visible posture using preliminary rules. It does not diagnose conditions or judge movement.</p>
+
+{% if problems %}
+<div class="card card-caution">
+  <h3>Please fix the following and try again</h3>
+  <ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Before you take your photos</h3>
+  <ul>
+    <li><strong>Position:</strong> place the camera on a stable surface at about hip height, level (not tilted).</li>
+    <li><strong>Distance:</strong> stand about 2&ndash;3 metres away so your whole body, head to feet, fits in the frame.</li>
+    <li><strong>Lighting:</strong> use even light from the front or side. Avoid a bright window behind you.</li>
+    <li><strong>Visibility:</strong> wear fitted clothing so joints are visible. Keep arms, legs and feet in frame.</li>
+    <li><strong>Obstructions:</strong> keep furniture, bags and other people out of the shot.</li>
+    <li><strong>Moment:</strong> photograph the position at the <em>end</em> of the movement, as described on the exercise page.</li>
+  </ul>
+  <p class="small"><strong>Angles:</strong>
+    <em>Front</em> &ndash; you face the camera. <em>Side</em> &ndash; the camera sees your left or right side.
+    <em>Back</em> &ndash; you face away. <em>45-degree</em> &ndash; you stand turned halfway between front and side.</p>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="card" id="assess-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-group">
+    <label for="exercise-select">Exercise</label>
+    <select class="form-control" id="exercise-select" name="exercise_id" required>
+      {% for e in exercises %}
+        <option value="{{ e.id }}" data-hint="{{ hints[e.id] }}">{{ e.name }}</option>
+      {% endfor %}
+    </select>
+    <p class="muted small" id="view-hint"></p>
+  </div>
+  <div class="form-group">
+    <label for="image-count">How many images?</label>
+    <select class="form-control" id="image-count">
+      {% for n in range(1, max_images + 1) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+    </select>
+  </div>
+
+  {% for i in range(max_images) %}
+  <div class="upload-slot card" data-slot="{{ i }}">
+    <h3>Image {{ i + 1 }}</h3>
+    <div class="form-group">
+      <label for="file-{{ i }}">Photo (JPG or PNG, up to 5 MB)</label>
+      <input class="form-control" type="file" id="file-{{ i }}" name="image_{{ i }}" accept=".jpg,.jpeg,.png">
+      <p class="field-error upload-error"></p>
+    </div>
+    <div class="form-group">
+      <label for="view-{{ i }}">Which view does this photo show?</label>
+      <select class="form-control" id="view-{{ i }}" name="view_{{ i }}">
+        {% for key, label in views %}<option value="{{ key }}" {{ 'selected' if key == 'side' }}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <img class="upload-preview" alt="Preview of the selected photo" hidden>
+    <button type="button" class="btn btn-danger btn-small upload-remove" hidden>Remove image</button>
+  </div>
+  {% endfor %}
+
+  <p class="muted small">To replace a photo, choose a different file in the same slot. Your images are stored privately and
+    are visible only to you and your connected physiotherapist.</p>
+  <button class="btn btn-primary" type="submit">Analyse images</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/assessment_upload.js') }}"></script>
+{% endblock %}

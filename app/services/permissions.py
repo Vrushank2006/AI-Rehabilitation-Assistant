@@ -46,3 +46,10 @@ def physio_can_access_patient(physio_id, patient_id):
     """The one ownership check for physiotherapist access to a patient's data."""
     from app.services.connections import is_connected
     return is_connected(physio_id, patient_id)
+def can_view_assessment(user, assessment):
+    """Only the owning patient and that patient's connected, approved physiotherapist."""
+    if user.id == assessment.patient_id:
+        return True
+    if not user.is_physio or user.physio_profile is None or not user.physio_profile.is_approved:
+        return False
+    return physio_can_access_patient(user.id, assessment.patient_id)

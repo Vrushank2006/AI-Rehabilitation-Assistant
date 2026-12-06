@@ -1,0 +1,92 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Assessment report{% endblock %}
+{% block dash_content %}
+{% if current_user.is_patient %}<p><a href="{{ url_for('assessment.history') }}">&larr; Assessment history</a></p>{% endif %}
+<h1>Assessment report: {{ assessment.exercise.name }}</h1>
+<p class="muted">{{ assessment.created_at.strftime("%d %b %Y, %H:%M") }}
+  {% if not current_user.is_patient %}&middot; Patient: {{ assessment.patient.full_name }}{% endif %}</p>
+
+<div class="card">
+  <h3>1. Overall performance score</h3>
+  {% if assessment.score is not none %}
+    <p class="stat">{{ assessment.score }}/100</p>
+  {% else %}
+    <p>No score could be given.</p>
+  {% endif %}
+  {% if report.status == 'partial' %}<span class="badge badge-pending">Partial assessment</span>{% endif %}
+  <p class="muted small">{{ report.score_note }}</p>
+</div>
+
+<div class="card">
+  <h3>2. Body-part observations</h3>
+  {% for item in report["items"] %}
+    <p><strong>{{ item.label }}</strong></p>
+    <ul>
+      {% for f in item.findings %}
+        <li>Image {{ f.image }}: {{ f.observation }}
+          <span class="badge badge-{{ 'approved' if f.passed else 'pending' }}">{{ 'matches criterion' if f.passed else 'differs' }}</span></li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>3. Identified mistakes</h3>
+  {% if report.mistakes %}
+    <ul>{% for m in report.mistakes %}<li><strong>{{ m.label }}</strong> (image {{ m.image }}): {{ m.text }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">No differences from the preliminary criteria were identified in the assessed parts.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>4. Possible corrections</h3>
+  {% if report.corrections %}
+    <ul>{% for c in report.corrections %}<li>{{ c }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">No corrections suggested for the assessed parts.</p>
+  {% endif %}
+  <p class="muted small">These are general educational suggestions, not treatment advice.</p>
+</div>
+
+<div class="card">
+  <h3>5. Reference comparison</h3>
+  <ul>{% for point in assessment.exercise.posture_points %}<li>{{ point }}</li>{% endfor %}</ul>
+  {% for img in assessment.images %}
+  <div class="compare-row">
+    <figure>
+      <img class="compare-img" alt="Your uploaded photo ({{ view_labels[img.view] }})"
+           src="{{ url_for('assessment.image', assessment_id=assessment.id, image_id=img.id) }}">
+      <figcaption>Your photo {{ loop.index }} &ndash; {{ view_labels[img.view] }}</figcaption>
+    </figure>
+    <figure>
+      {% set ref = references.get(img.view) %}
+      {% if ref %}
+        <img class="compare-img" alt="{{ ref.alt_text or 'Reference demonstration' }}"
+             src="{{ url_for('static', filename='media/exercises/' ~ ref.filename) }}">
+        <figcaption>Reference &ndash; {{ view_labels[img.view] }}</figcaption>
+      {% else %}
+        <div class="view-missing"><span>Reference not available for this view</span></div>
+      {% endif %}
+    </figure>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>6. Improvement suggestions</h3>
+  <ul>{% for s in report.suggestions %}<li>{{ s }}</li>{% endfor %}</ul>
+</div>
+
+<div class="card card-caution">
+  <h3>7. Assessment limitations</h3>
+  {% if report.unassessed %}
+    <p><strong>Not assessed:</strong></p>
+    <ul>{% for u in report.unassessed %}<li>{{ u.label }}: {{ u.reason }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% for img in report.images %}{% if img.issues %}
+    <p class="small">Image {{ img.index }} ({{ img.view_label }}): {{ img.issues|join(" ") }}</p>
+  {% endif %}{% endfor %}
+  <ul>{% for l in report.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+</div>
+{% endblock %}

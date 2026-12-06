@@ -8,7 +8,7 @@ from app.blueprints.admin import bp
 from app.blueprints.admin.forms import CategoryForm, CsrfForm, ExerciseForm, MediaForm
 from app.extensions import db
 from app.models import (
-    EXERCISE_VIEWS, ROLE_ADMIN, VIEW_KEYS, Category, Exercise, ExerciseMedia,ExerciseAssignment,
+    EXERCISE_VIEWS, ROLE_ADMIN, VIEW_KEYS, Category, Exercise, ExerciseMedia,ExerciseAssignment,Assessment,
 )
 from app.services.permissions import role_required
 from app.services.uploads import UploadError, delete_private_file, save_private_file
@@ -46,6 +46,8 @@ def exercise_blockers(exercise):
     blockers = []
     if ExerciseAssignment.query.filter_by(exercise_id=exercise.id).count():
         blockers.append("it has been assigned to patients")
+    if Assessment.query.filter_by(exercise_id=exercise.id).count():
+        blockers.append("patients have assessments for it")
     return blockers
 # ---------- Categories ----------
 

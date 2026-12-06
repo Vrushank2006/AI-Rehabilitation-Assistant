@@ -62,6 +62,8 @@ def register_blueprints(app):
     from app.blueprints.main import bp as main_bp
     from app.blueprints.patient import bp as patient_bp
     from app.blueprints.physio import bp as physio_bp
+    from app.blueprints.assessment import bp as assessment_bp
+    app.register_blueprint(assessment_bp, url_prefix="/assessment")
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
