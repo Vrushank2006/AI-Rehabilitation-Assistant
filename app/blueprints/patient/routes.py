@@ -3,7 +3,7 @@ from flask_login import current_user
 
 from app.blueprints.patient import bp
 from app.forms import CsrfForm
-from app.models import ROLE_PATIENT, ConnectionRequest
+from app.models import ASSIGNMENT_ACTIVE, ROLE_PATIENT, CompletionLog, ConnectionRequest, ExerciseAssignment
 from app.services import connections
 from app.services.permissions import role_required
 
@@ -94,3 +94,28 @@ def my_physio():
         pending=connections.get_pending_request(current_user.id),
         history=history, form=CsrfForm(),
     )
+from app.extensions import db  # noqa: E402
+
+
+@bp.route("/exercises")
+@role_required(ROLE_PATIENT)
+def assignments():
+    items = (ExerciseAssignment.query
+             .filter_by(patient_id=current_user.id, status=ASSIGNMENT_ACTIVE)
+             .order_by(ExerciseAssignment.created_at.desc()).all())
+    return render_template("patient/assignments.html", assignments=items, form=CsrfForm())
+
+
+@bp.route("/assignments/<int:assignment_id>/complete", methods=["POST"])
+@role_required(ROLE_PATIENT)
+def complete_assignment(assignment_id):
+    if not CsrfForm().validate_on_submit():
+        abort(400)
+    a = ExerciseAssignment.query.filter_by(
+        id=assignment_id, patient_id=current_user.id, status=ASSIGNMENT_ACTIVE).first()
+    if a is None:
+        abort(404)
+    db.session.add(CompletionLog(assignment_id=a.id))
+    db.session.commit()
+    flash("Marked as completed.", "success")
+    return redirect(url_for("patient.assignments"))

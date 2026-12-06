@@ -12,7 +12,7 @@
     <tbody>
       {% for c in connections %}
       <tr>
-        <td>{{ c.patient.full_name }}</td>
+        <td><a href="{{ url_for('physio.patient_detail', patient_id=c.patient_id) }}">{{ c.patient.full_name }}</a></td>
         <td>{{ c.patient.patient_profile.age }}</td>
         <td>{{ c.created_at.strftime("%d %b %Y") }}</td>
       </tr>

@@ -42,3 +42,7 @@ def approved_physio_required(view):
         return view(*args, **kwargs)
 
     return wrapped
+def physio_can_access_patient(physio_id, patient_id):
+    """The one ownership check for physiotherapist access to a patient's data."""
+    from app.services.connections import is_connected
+    return is_connected(physio_id, patient_id)

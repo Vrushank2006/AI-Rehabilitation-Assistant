@@ -7,7 +7,9 @@ from app.forms import CsrfForm
 from app.models import REQUEST_PENDING, Connection, ConnectionRequest
 from app.services import connections
 from app.services.permissions import approved_physio_required
-
+from app.blueprints.physio.forms import AssignmentForm
+from app.models import ASSIGNMENT_ACTIVE, ASSIGNMENT_WITHDRAWN, Exercise, ExerciseAssignment, User
+from app.services.permissions import physio_can_access_patient
 
 @bp.route("/dashboard")
 @approved_physio_required
@@ -67,3 +69,44 @@ def patients():
         .order_by(Connection.created_at.desc()).all()
     )
     return render_template("physio/patients.html", connections=items)
+def _own_patient_or_404(patient_id):
+    if not physio_can_access_patient(current_user.id, patient_id):
+        abort(404)
+    return db.session.get(User, patient_id)
+
+
+@bp.route("/patients/<int:patient_id>", methods=["GET", "POST"])
+@approved_physio_required
+def patient_detail(patient_id):
+    patient = _own_patient_or_404(patient_id)
+    form = AssignmentForm()
+    form.exercise_id.choices = [(e.id, f"{e.name} ({e.category.name})")
+                                for e in Exercise.query.order_by(Exercise.id)]
+    if form.validate_on_submit():
+        db.session.add(ExerciseAssignment(
+            patient_id=patient.id, physio_id=current_user.id,
+            exercise_id=form.exercise_id.data, repetitions=form.repetitions.data,
+            frequency=form.frequency.data,
+            instructions=(form.instructions.data or "").strip() or None))
+        db.session.commit()
+        flash("Exercise assigned.", "success")
+        return redirect(url_for("physio.patient_detail", patient_id=patient.id))
+    assignments = (ExerciseAssignment.query
+                   .filter_by(patient_id=patient.id, physio_id=current_user.id)
+                   .order_by(ExerciseAssignment.created_at.desc()).all())
+    return render_template("physio/patient_detail.html", patient=patient, form=form,
+                           assignments=assignments, csrf=CsrfForm())
+
+
+@bp.route("/assignments/<int:assignment_id>/withdraw", methods=["POST"])
+@approved_physio_required
+def withdraw_assignment(assignment_id):
+    if not CsrfForm().validate_on_submit():
+        abort(400)
+    a = ExerciseAssignment.query.filter_by(id=assignment_id, physio_id=current_user.id).first()
+    if a is None:
+        abort(404)
+    a.status = ASSIGNMENT_WITHDRAWN
+    db.session.commit()
+    flash("Assignment withdrawn.", "success")
+    return redirect(url_for("physio.patient_detail", patient_id=a.patient_id))

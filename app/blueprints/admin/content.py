@@ -8,7 +8,7 @@ from app.blueprints.admin import bp
 from app.blueprints.admin.forms import CategoryForm, CsrfForm, ExerciseForm, MediaForm
 from app.extensions import db
 from app.models import (
-    EXERCISE_VIEWS, ROLE_ADMIN, VIEW_KEYS, Category, Exercise, ExerciseMedia,
+    EXERCISE_VIEWS, ROLE_ADMIN, VIEW_KEYS, Category, Exercise, ExerciseMedia,ExerciseAssignment,
 )
 from app.services.permissions import role_required
 from app.services.uploads import UploadError, delete_private_file, save_private_file
@@ -43,14 +43,10 @@ def _flash_form_errors(form):
 
 
 def exercise_blockers(exercise):
-    """Reasons an exercise must not be deleted (empty list = safe).
-
-    Phase 6 adds assignments and Phase 7 adds assessments; their checks are
-    added here so referenced exercises can never be deleted by accident.
-    """
-    return []
-
-
+    blockers = []
+    if ExerciseAssignment.query.filter_by(exercise_id=exercise.id).count():
+        blockers.append("it has been assigned to patients")
+    return blockers
 # ---------- Categories ----------
 
 @bp.route("/categories")

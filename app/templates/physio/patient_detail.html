@@ -1,0 +1,39 @@
+{% extends "dashboard_base.html" %}
+{% from "components/form_field.html" import render_field %}
+{% block title %}{{ patient.full_name }}{% endblock %}
+{% block dash_content %}
+<p><a href="{{ url_for('physio.patients') }}">&larr; Back to patients</a></p>
+<h1>{{ patient.full_name }}</h1>
+<p class="muted">Age {{ patient.patient_profile.age }}
+  {% if patient.patient_profile.description %}&middot; {{ patient.patient_profile.description }}{% endif %}</p>
+
+<div class="card">
+  <h3>Assign an exercise</h3>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ render_field(form.exercise_id) }}
+    {{ render_field(form.repetitions, min="1", max="100") }}
+    {{ render_field(form.frequency) }}
+    {{ render_field(form.instructions, rows="3") }}
+    <button class="btn btn-primary" type="submit">Assign</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Assignments and completion history</h3>
+  {% if not assignments %}<p class="muted">Nothing assigned yet.</p>{% endif %}
+  {% for a in assignments %}
+  <div class="assignment-row">
+    <p><strong>{{ a.exercise.name }}</strong> &middot; {{ a.repetitions }} reps &middot; {{ a.frequency }}
+      <span class="badge badge-{{ 'approved' if a.status == 'active' else 'cancelled' }}">{{ a.status }}</span></p>
+    <p class="muted small">Assigned {{ a.created_at.strftime("%d %b %Y") }}. Self-reported completions: {{ a.completions|length }}
+      {% if a.completions %}(latest {{ a.completions[0].completed_at.strftime("%d %b %Y %H:%M") }}){% endif %}</p>
+    {% if a.status == 'active' %}
+    <form method="post" action="{{ url_for('physio.withdraw_assignment', assignment_id=a.id) }}">
+      {{ csrf.csrf_token }}
+      <button class="btn btn-danger btn-small" type="submit">Withdraw</button>
+    </form>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

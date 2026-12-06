@@ -1,3 +1,6 @@
+from app.models.assignment import (  # noqa: F401
+    ASSIGNMENT_ACTIVE, ASSIGNMENT_WITHDRAWN, CompletionLog, ExerciseAssignment,
+)
 from app.models.connection import (  # noqa: F401
     Connection,
     ConnectionRequest,

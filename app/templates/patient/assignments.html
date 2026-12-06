@@ -1,0 +1,25 @@
+{% extends "dashboard_base.html" %}
+{% block title %}My exercises{% endblock %}
+{% block dash_content %}
+<h1>My assigned exercises</h1>
+<p class="muted small">"Mark completed" is a self-reported record. It does not verify that the exercise was performed.</p>
+{% if not assignments %}
+  <p class="muted">No exercises have been assigned to you yet.</p>
+{% endif %}
+{% for a in assignments %}
+<div class="card">
+  <h3><a href="{{ url_for('exercises.detail', slug=a.exercise.slug) }}">{{ a.exercise.name }}</a></h3>
+  <p>{{ a.repetitions }} repetitions &middot; {{ a.frequency }}
+     <span class="muted">&middot; from {{ a.physio.full_name }}, {{ a.created_at.strftime("%d %b %Y") }}</span></p>
+  {% if a.instructions %}<p class="muted">{{ a.instructions }}</p>{% endif %}
+  <form method="post" action="{{ url_for('patient.complete_assignment', assignment_id=a.id) }}">
+    {{ form.csrf_token }}
+    <button class="btn btn-primary btn-small" type="submit">Mark completed</button>
+  </form>
+  {% if a.completions %}
+    <p class="muted small">Completed {{ a.completions|length }} time(s). Latest:
+      {% for c in a.completions[:5] %}{{ c.completed_at.strftime("%d %b %H:%M") }}{{ ", " if not loop.last }}{% endfor %}</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
