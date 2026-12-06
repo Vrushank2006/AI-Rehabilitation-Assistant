@@ -16,6 +16,8 @@
       {{ item('admin.users', 'Users') }}
       {{ item('admin.physio_applications', 'Physio applications') }}
       {{ item('exercises.library', 'Exercise library') }}
+      {{ item('admin.categories', 'Manage categories') }}
+      {{ item('admin.exercises', 'Manage exercises') }}
     {% elif current_user.is_physio %}
       {{ item('physio.dashboard', 'Dashboard') }}
       {{ item('exercises.library', 'Exercise library') }}

@@ -1,0 +1,53 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Images: {{ exercise.name }}{% endblock %}
+{% block dash_content %}
+<p><a href="{{ url_for('admin.exercises') }}">&larr; Back to exercises</a></p>
+<h1>Demonstration images</h1>
+<p class="muted">{{ exercise.name }}. Only add a view if the photo really shows that angle.
+  Use your own photos or images you have permission to use, and record the source.
+  JPG or PNG, up to 5 MB. Uploading to a view that already has an image replaces it.</p>
+
+<div class="media-grid">
+  {% for key, label in views %}
+  {% set m = media.get(key) %}
+  <div class="card media-slot">
+    <h3>{{ label }}</h3>
+    {% if m %}
+      <img class="media-preview" src="{{ url_for('static', filename='media/exercises/' ~ m.filename) }}"
+           alt="{{ m.alt_text or (exercise.name ~ ' - ' ~ label) }}">
+    {% else %}
+      <div class="view-missing"><span>Not available</span></div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data"
+          action="{{ url_for('admin.media_save', exercise_id=exercise.id, view=key) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="image-{{ key }}">{{ "Replace image" if m else "Image" }}</label>
+        <input class="form-control" type="file" id="image-{{ key }}" name="image"
+               accept=".jpg,.jpeg,.png">
+      </div>
+      <div class="form-group">
+        <label for="alt-{{ key }}">Alt text (describes the image)</label>
+        <input class="form-control" type="text" id="alt-{{ key }}" name="alt_text" maxlength="200"
+               value="{{ m.alt_text if m and m.alt_text else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="attr-{{ key }}">Source / licence</label>
+        <input class="form-control" type="text" id="attr-{{ key }}" name="attribution" maxlength="300"
+               required placeholder="e.g. Own photo" value="{{ m.attribution if m and m.attribution else '' }}">
+      </div>
+      <button class="btn btn-primary btn-small" type="submit">{{ "Save changes" if m else "Upload" }}</button>
+    </form>
+
+    {% if m %}
+    <form method="post" action="{{ url_for('admin.media_delete', exercise_id=exercise.id, view=key) }}"
+          onsubmit="return confirm('Remove this image?');">
+      {{ form.csrf_token }}
+      <button class="btn btn-danger btn-small" type="submit">Remove image</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

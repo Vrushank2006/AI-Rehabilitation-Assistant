@@ -23,6 +23,8 @@ class Config:
     PRIVATE_UPLOAD_DIR = BASE_DIR / "private_uploads"
     ASSESSMENT_UPLOAD_DIR = PRIVATE_UPLOAD_DIR / "assessments"
     QUALIFICATION_UPLOAD_DIR = PRIVATE_UPLOAD_DIR / "qualifications"
+        # Public reference images for the exercise library (admin-managed).
+    EXERCISE_MEDIA_DIR = BASE_DIR / "app" / "static" / "media" / "exercises"
 
     # Upload limits (enforced again in services/uploads.py later).
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB per request

@@ -10,6 +10,7 @@ def app(tmp_path):
     app = create_app("testing")
     app.config["QUALIFICATION_UPLOAD_DIR"] = tmp_path / "qualifications"
     app.config["ASSESSMENT_UPLOAD_DIR"] = tmp_path / "assessments"
+    app.config["EXERCISE_MEDIA_DIR"] = tmp_path / "exercise_media"
 
     # The fixture keeps one app context open for the whole test, and
     # Flask-Login caches the current user on it. Clearing the cache at the

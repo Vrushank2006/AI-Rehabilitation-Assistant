@@ -243,3 +243,15 @@ select.form-control option { background: var(--navy); color: var(--text); }
 .image-dialog::backdrop { background: rgba(5, 12, 22, .8); }
 .image-dialog img { max-width: 100%; max-height: 70vh; border-radius: 8px; }
 .dialog-caption { margin: .6rem 0 1rem; }
+/* ---------- Admin content management ---------- */
+.btn-danger { background: transparent; color: #ff9b9b; border-color: var(--danger); }
+.btn-danger:hover { background: rgba(224, 102, 102, .15); }
+.row-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row-actions form { margin: 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+
+.media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+@media (max-width: 720px) { .media-grid { grid-template-columns: 1fr; } }
+.media-slot form + form { margin-top: .75rem; }
+.media-preview { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; }
+.media-slot .view-missing { margin-bottom: 1rem; aspect-ratio: 16 / 9; }

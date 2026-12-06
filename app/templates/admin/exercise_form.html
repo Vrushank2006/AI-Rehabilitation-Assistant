@@ -1,0 +1,31 @@
+{% extends "dashboard_base.html" %}
+{% from "components/form_field.html" import render_field %}
+{% block title %}{{ "Edit" if exercise else "Add" }} exercise{% endblock %}
+{% block dash_content %}
+<h1>{{ "Edit exercise" if exercise else "Add exercise" }}</h1>
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ render_field(form.category_id) }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.description, rows="3") }}
+    {{ render_field(form.starting_position, rows="3") }}
+    {{ render_field(form.instructions, rows="6") }}
+    {{ render_field(form.correct_posture, rows="4") }}
+    {{ render_field(form.common_mistakes, rows="4") }}
+    {{ render_field(form.precautions, rows="4") }}
+    {{ render_field(form.rule_key) }}
+    <p class="muted small">
+      The rule key links the exercise to its posture-assessment rule set, which is
+      built in Phase 7. Leave it unchanged unless you know the rule set exists.
+    </p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.exercises') }}">Cancel</a>
+      {% if exercise %}
+        <a class="btn btn-secondary" href="{{ url_for('admin.exercise_media', exercise_id=exercise.id) }}">Manage images</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

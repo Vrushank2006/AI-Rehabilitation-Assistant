@@ -1,0 +1,33 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Manage categories{% endblock %}
+{% block dash_content %}
+<h1>Categories</h1>
+<p><a class="btn btn-primary" href="{{ url_for('admin.category_new') }}">Add category</a></p>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Name</th><th>Slug</th><th>Exercises</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for c in categories %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td class="muted">{{ c.slug }}</td>
+        <td>{{ c.exercises|length }}</td>
+        <td class="row-actions">
+          <a class="btn btn-secondary btn-small" href="{{ url_for('admin.category_edit', category_id=c.id) }}">Edit</a>
+          {% if c.exercises %}
+            <span class="muted small">Contains exercises</span>
+          {% else %}
+          <form method="post" action="{{ url_for('admin.category_delete', category_id=c.id) }}"
+                onsubmit="return confirm('Delete this category?');">
+            {{ form.csrf_token }}
+            <button class="btn btn-danger btn-small" type="submit">Delete</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

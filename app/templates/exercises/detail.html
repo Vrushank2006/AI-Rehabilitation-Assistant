@@ -4,6 +4,12 @@
 <p><a href="{{ url_for('exercises.library', category=exercise.category.slug) }}">&larr; Back to {{ exercise.category.name }}</a></p>
 <span class="badge">{{ exercise.category.name }}</span>
 <h1>{{ exercise.name }}</h1>
+{% if current_user.is_admin %}
+  <p class="row-actions">
+    <a class="btn btn-secondary btn-small" href="{{ url_for('admin.exercise_edit', exercise_id=exercise.id) }}">Edit exercise</a>
+    <a class="btn btn-secondary btn-small" href="{{ url_for('admin.exercise_media', exercise_id=exercise.id) }}">Manage images</a>
+  </p>
+{% endif %}
 <p class="muted">{{ exercise.description }}</p>
 
 <div class="card">

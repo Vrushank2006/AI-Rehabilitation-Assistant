@@ -1,0 +1,17 @@
+{% extends "dashboard_base.html" %}
+{% from "components/form_field.html" import render_field %}
+{% block title %}{{ "Edit" if category else "Add" }} category{% endblock %}
+{% block dash_content %}
+<h1>{{ "Edit category" if category else "Add category" }}</h1>
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.description, rows="3") }}
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.categories') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
