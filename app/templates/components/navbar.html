@@ -1,0 +1,17 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" href="{{ url_for('main.index') }}">Rehab<span>AI</span></a>
+
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation"
+            aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="{{ url_for('main.index') }}#categories">Rehabilitation areas</a>
+      <a href="{{ url_for('main.index') }}#how-it-works">How it works</a>
+      <a href="{{ url_for('main.index') }}#roles">Who it's for</a>
+      {# Login / Register links are added in Phase 2 when the auth routes exist. #}
+    </nav>
+  </div>
+</header>

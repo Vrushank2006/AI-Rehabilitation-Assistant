@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}AI-assisted rehabilitation support{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow">Rehabilitation support platform</p>
+    <h1>Guided rehabilitation exercises with AI-assisted posture feedback</h1>
+    <p class="lead">
+      Learn exercises from multiple viewing angles, upload photos for a preliminary
+      posture assessment, and stay connected with your physiotherapist.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#categories">Explore rehabilitation areas</a>
+      <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="section">
+  <div class="container">
+    <h2>Rehabilitation areas</h2>
+    <p class="muted section-intro">Structured exercise guidance for three common areas.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Knee rehabilitation</h3>
+        <p class="muted">Exercises focused on knee movement, stability and strengthening.</p>
+      </article>
+      <article class="card">
+        <h3>Shoulder rehabilitation</h3>
+        <p class="muted">Exercises for shoulder mobility and controlled strengthening.</p>
+      </article>
+      <article class="card">
+        <h3>Back and spine rehabilitation</h3>
+        <p class="muted">Exercises supporting back posture and core stability.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="section section-alt">
+  <div class="container">
+    <h2>How it works</h2>
+    <div class="grid grid-4">
+      <div class="card"><span class="step">1</span><h3>Learn</h3>
+        <p class="muted">Study each exercise with step-by-step instructions, precautions and common mistakes.</p></div>
+      <div class="card"><span class="step">2</span><h3>Upload</h3>
+        <p class="muted">Choose existing photos of your exercise position from your device.</p></div>
+      <div class="card"><span class="step">3</span><h3>Review</h3>
+        <p class="muted">Receive a report of visible posture differences based on preliminary rules.</p></div>
+      <div class="card"><span class="step">4</span><h3>Connect</h3>
+        <p class="muted">Share progress with a physiotherapist who can assign exercises and give feedback.</p></div>
+    </div>
+    <p class="muted note">
+      Assessments analyse still images only. They cannot measure movement speed,
+      smoothness or repetitions.
+    </p>
+  </div>
+</section>
+
+<section id="roles" class="section">
+  <div class="container">
+    <h2>Who it's for</h2>
+    <div class="grid grid-3">
+      <article class="card"><h3>Patients</h3>
+        <p class="muted">Use the exercise library and posture assessment, track assigned exercises and read feedback.</p></article>
+      <article class="card"><h3>Physiotherapists</h3>
+        <p class="muted">Supervise connected patients, review reports, assign exercises and give feedback.</p></article>
+      <article class="card"><h3>Administrators</h3>
+        <p class="muted">Approve physiotherapists and manage the exercise library.</p></article>
+    </div>
+  </div>
+</section>
+{% endblock %}
