@@ -18,7 +18,7 @@ login_manager = LoginManager()
 csrf = CSRFProtect()
 
 login_manager.login_message_category = "info"
-# login_manager.login_view is set in Batch 2B, when the auth routes exist.
+login_manager.login_view = "auth.login"
 
 
 @event.listens_for(Engine, "connect")

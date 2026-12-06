@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "components/form_field.html" import render_field %}
+{% block title %}Patient registration{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="auth-card card">
+    <h1>Patient registration</h1>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.full_name, autocomplete="name") }}
+      {{ render_field(form.email, autocomplete="email") }}
+      {{ render_field(form.password, autocomplete="new-password") }}
+      {{ render_field(form.confirm_password, autocomplete="new-password") }}
+      {{ render_field(form.age, min="1", max="120") }}
+      {{ render_field(form.gender) }}
+      {{ render_field(form.category_interest) }}
+      {{ render_field(form.description, rows="3") }}
+      <button class="btn btn-primary" type="submit">Create account</button>
+    </form>
+    <p class="muted note">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

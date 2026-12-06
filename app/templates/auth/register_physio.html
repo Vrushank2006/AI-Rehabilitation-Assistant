@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "components/form_field.html" import render_field %}
+{% block title %}Physiotherapist application{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="auth-card card">
+    <h1>Physiotherapist application</h1>
+    <p class="muted">Your account will be reviewed by an administrator. You can log in once approved.</p>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.full_name, autocomplete="name") }}
+      {{ render_field(form.email, autocomplete="email") }}
+      {{ render_field(form.password, autocomplete="new-password") }}
+      {{ render_field(form.confirm_password, autocomplete="new-password") }}
+      {{ render_field(form.qualification) }}
+      {{ render_field(form.license_number) }}
+      {{ render_field(form.specialization) }}
+      {{ render_field(form.years_experience, min="0", max="70") }}
+      {{ render_field(form.bio, rows="3") }}
+      {{ render_field(form.document, accept=".pdf,.jpg,.jpeg,.png") }}
+      <button class="btn btn-primary" type="submit">Submit application</button>
+    </form>
+    <p class="muted note">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

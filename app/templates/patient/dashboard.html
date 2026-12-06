@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Patient dashboard{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Welcome, {{ current_user.full_name }}</h1>
+  <p class="muted">Your patient dashboard. The exercise library, assessments and assigned exercises will appear here as they are built.</p>
+</section>
+{% endblock %}

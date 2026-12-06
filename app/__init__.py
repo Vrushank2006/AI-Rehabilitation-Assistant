@@ -55,12 +55,20 @@ def create_app(config_name=None):
 
 
 def register_blueprints(app):
+    from app.blueprints.admin import bp as admin_bp
+    from app.blueprints.auth import bp as auth_bp
+    from app.blueprints.files import bp as files_bp
     from app.blueprints.main import bp as main_bp
+    from app.blueprints.patient import bp as patient_bp
+    from app.blueprints.physio import bp as physio_bp
 
     app.register_blueprint(main_bp)
-    # auth, patient, physio, admin, exercises, assessment and files
-    # blueprints are registered here in later phases.
-
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(patient_bp, url_prefix="/patient")
+    app.register_blueprint(physio_bp, url_prefix="/physio")
+    app.register_blueprint(admin_bp, url_prefix="/admin")
+    app.register_blueprint(files_bp, url_prefix="/files")
+    # exercises and assessment blueprints are registered in later phases.
 
 def register_error_handlers(app):
     errors = {

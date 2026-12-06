@@ -124,3 +124,50 @@ a  { color: var(--accent); }
 /* ---------- Error page ---------- */
 .error-page { text-align: center; padding: 5rem 1.25rem; }
 .error-code { font-size: 4rem; font-weight: 700; color: var(--accent); margin: 0; }
+/* ---------- Layout additions ---------- */
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.btn-small { padding: .4rem .9rem; font-size: .9rem; }
+
+/* ---------- Inline logout button ---------- */
+.inline-form { margin: 0; }
+.link-button {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; font-weight: 500; color: var(--muted);
+}
+.link-button:hover { color: var(--text); }
+@media (max-width: 720px) { .link-button { padding: .6rem 0; width: 100%; text-align: left; } }
+
+/* ---------- Forms ---------- */
+.auth-card { max-width: 560px; margin: 0 auto; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: .3rem; font-weight: 600; }
+.form-control {
+  width: 100%; padding: .65rem .8rem; font: inherit; color: var(--text);
+  background: var(--navy); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.form-control:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.form-control.is-invalid { border-color: var(--danger); }
+select.form-control option { background: var(--navy); color: var(--text); }
+.field-error { color: #ff9b9b; font-size: .9rem; margin: .3rem 0 0; }
+
+/* ---------- Flash: info colour ---------- */
+.flash-info { border-color: var(--accent); }
+
+/* ---------- Tables and badges ---------- */
+.filter-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.table th, .table td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+.actions { display: flex; flex-direction: column; gap: .5rem; }
+.actions form { margin: 0; }
+.reject-form { display: flex; gap: .4rem; flex-wrap: wrap; }
+.reject-form input { padding: .35rem .5rem; font: inherit; color: var(--text); background: var(--navy); border: 1px solid var(--border); border-radius: 8px; max-width: 180px; }
+.small { font-size: .85rem; }
+
+.badge { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--border); text-transform: capitalize; }
+.badge-approved { color: var(--success); border-color: var(--success); }
+.badge-pending  { color: var(--warning); border-color: var(--warning); }
+.badge-rejected { color: var(--danger);  border-color: var(--danger); }

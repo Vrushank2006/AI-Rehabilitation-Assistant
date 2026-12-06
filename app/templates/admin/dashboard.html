@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Administrator dashboard</h1>
+  <div class="grid grid-3">
+    <div class="card"><h3>{{ stats.patients }}</h3><p class="muted">Patients</p></div>
+    <div class="card"><h3>{{ stats.physios }}</h3><p class="muted">Physiotherapists</p></div>
+    <div class="card"><h3>{{ stats.pending }}</h3><p class="muted">Pending applications</p></div>
+  </div>
+  <p><a class="btn btn-primary" href="{{ url_for('admin.physio_applications') }}">Review physiotherapist applications</a></p>
+</section>
+{% endblock %}

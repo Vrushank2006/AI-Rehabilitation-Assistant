@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Create an account</h1>
+  <p class="muted">Choose the type of account you need.</p>
+  <div class="grid grid-2">
+    <article class="card">
+      <h3>I'm a patient</h3>
+      <p class="muted">Use the exercise library and posture assessment, and connect with a physiotherapist.</p>
+      <a class="btn btn-primary" href="{{ url_for('auth.register_patient') }}">Register as patient</a>
+    </article>
+    <article class="card">
+      <h3>I'm a physiotherapist</h3>
+      <p class="muted">Submit your qualifications for administrator approval to supervise patients.</p>
+      <a class="btn btn-secondary" href="{{ url_for('auth.register_physio') }}">Apply as physiotherapist</a>
+    </article>
+  </div>
+  <p class="muted note">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+{% endblock %}
